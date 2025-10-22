@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冰晶之塔</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 引入用户指定字体 */
+        @import url("https://fontsapi.zeoseven.com/437/main/result.css");
+        
+        body {
+            /* 应用用户指定字体 */
+            font-family: "Huiwen-MinchoGBK", sans-serif; /* 添加 sans-serif 作为后备 */
+            font-weight: normal;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 背景层样式 */
+        .bg-layer {
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .bg-layer.active {
+            opacity: 1;
+        }
+
+        /* 文本淡入效果 */
+        #story-text p, #title-text, #ending-title {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        /* 按钮悬停效果 */
+        .option-button {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .option-button:hover {
+            transform: scale(1.03);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 自定义滚动条 */
+        #story-text::-webkit-scrollbar {
+            width: 6px;
+        }
+        #story-text::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        #story-text::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.4);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen m-0 p-0 overflow-hidden">
+
+    <!-- 游戏容器 -->
+    <div id="game-container" class="relative w-full h-full flex items-center justify-center p-4">
+        
+        <!-- 背景层 -->
+        <div id="bg-layer-1" class="bg-layer absolute inset-0 w-full h-full" style="background-color: rgb(5, 15, 35);"></div>
+        <div id="bg-layer-2" class="bg-layer absolute inset-0 w-full h-full" style="background-color: rgb(15, 5, 30);"></div>
+        <div id="bg-layer-3" class="bg-layer absolute inset-0 w-full h-full" style="background-color: rgb(5, 30, 40);"></div>
+        
+        <!-- 内容容器 -->
+        <div id="content-container" class="relative z-10 w-full max-w-xl md:max-w-2xl bg-black bg-opacity-80 text-white rounded-xl shadow-2xl p-6 md:p-10 flex flex-col items-center backdrop-blur-sm border border-white/20">
+
+            <!-- 标题 -->
+            <h1 id="title-text" class="text-3xl md:text-4xl font-bold mb-6 text-center text-blue-200"></h1>
+
+            <!-- 结局标题 -->
+            <h2 id="ending-title" class="text-2xl font-bold mb-4 text-center text-yellow-300 hidden"></h2>
+
+            <!-- 剧情文本 -->
+            <div id="story-text" class="w-full text-base md:text-lg leading-relaxed mb-6 text-gray-200 max-h-60 overflow-y-auto pr-2">
+                <!-- 文本行将在这里动态添加 -->
+            </div>
+
+            <!-- 选项按钮 -->
+            <div id="options-container" class="w-full flex flex-col space-y-3">
+                <!-- 按钮将在这里动态添加 -->
+            </div>
+
+            <!-- "点击继续" 提示 -->
+            <div id="continue-prompt" class="text-sm text-gray-400 mt-6 animate-pulse hidden">
+                点击任意处继续...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 游戏状态定义 ---
+        const STATE = {
+            MENU: 0,
+            CHOOSE_BG: 1,
+            INTRO: 2,
+            ACT1_TITLE: 3,
+            ACT1_OPTIONS: 4,
+            ACT1_RESULT: 5,
+            ACT2_TITLE: 6,
+            ACT2_OPTIONS: 7,
+            ACT2_RESULT: 8,
+            ACT3_TITLE: 9,
+            ACT3_OPTIONS: 10,
+            ACT3_RESULT: 11,
+            SHOW_ENDING: 12,
+        };
+
+        // --- DOM 元素引用 ---
+        const elements = {
+            container: document.getElementById('content-container'),
+            title: document.getElementById('title-text'),
+            endingTitle: document.getElementById('ending-title'),
+            story: document.getElementById('story-text'),
+            options: document.getElementById('options-container'),
+            prompt: document.getElementById('continue-prompt'),
+            bgLayers: [
+                document.getElementById('bg-layer-1'),
+                document.getElementById('bg-layer-2'),
+                document.getElementById('bg-layer-3'),
+            ]
+        };
+
+        // --- 游戏数据 ---
+        const gameData = {
+            introText: [
+                "意识连接中…玩家您好，您即将载入高难度副本《冰晶之塔》。",
+                "在这场游戏中，您的选择将决定这条世界线的走向，",
+                "请谨慎进行选择，带领人类走向美好的未来。",
+                "",
+                "模拟场景加载完成…身份载入完成……",
+                "亲爱的玩家，祝您好运。"
+            ],
+            act1: {
+                title: "第一幕：冰晶核的发现",
+                options: [
+                    "先进行开采让社会飞速发展，在获得能源支持后，寻求能够解决负面影响的技术。（坏）",
+                    "反对开采，组织抗议活动，呼吁保护冰川。（好）",
+                    "寻求替代方案，如：与集团进行谈判，要求其采用更环保的开采技术，将部分利润用于生态修复，且积极寻找“冰晶核”的替代能源。（中）"
+                ],
+                results: [
+                    "这确实是一笔划算的投资，“冰晶核”确实是超出人类认知存在的强大能源，它带来巨大的经济效益，改善了人们的生活水平，社会飞速发展中……",
+                    "你揭露了“极光能源”的阴谋，呼吁全球民众关注格陵兰冰盖的命运，可政府的漠视，“极光能源”集团的打压，甚至是部分民众视你为“阻碍发展”的“极端环保主义者”，你感到疲惫不堪，开始怀疑这是否是一个正确的选择……",
+                    "这是一场愉快的谈话，集团答应了你的要求，并提出希望你进行投资，帮助他们宣传这份“冰晶能”的可贵。"
+                ]
+            },
+            act2: {
+                title: "第二幕：碳关税的博弈",
+                options: [
+                    "支持“碳关税”，认为其能促进全球减排。（坏）",
+                    "支持“共同但有区别的R任”，强调历史差异选项。（好）",
+                    "提出建立全球碳排放交易新机制，寻求折中方案。（中）"
+                ],
+                results: [
+                    "你毫不犹豫地将“极光能源”的内部机密文件公之于众，引发了全球范围内的舆论风暴，但同时你面临来自“极光能源”的法律诉讼和人身威胁，许多有共同利益牵扯的集团都对你进行了围攻，你看着自己的财富，从未觉得它们如此岌岌可危。",
+                    "你与“极光能源”的高层进行秘密接触，以不公开证据为条件，换取该公司承诺加大对可再生能源的投资，并逐步退出化石燃料领域。他们答应了你的要求，你避免了一场两败俱伤的战争。",
+                    "你将“极光能源”的内部机密文件提交给联合国、国际能源署等相关国际组织，并呼吁这些组织启动调查程序，对该公司进行制裁。"
+                ]
+            },
+            act3: {
+                title: "第三幕：最后的证据",
+                options: [
+                    "立即公开所有证据。（好）",
+                    "用文件威胁能源集团，要求他们进行对绿色资源的研究。（坏）",
+                    "将证据提交给国际组织，寻求法律途径解决。（中）"
+                ],
+                results: [
+                    "你毫不犹豫地将“极光能源”的内部机密文件公之于众，引发了全球范围内的舆论风暴，但同时你面临来自“极光能源”的法律诉讼和人身威胁，许多有共同利益牵扯的集团都对你进行了围攻，你看着自己的财富，从未觉得它们如此岌岌可危。",
+                    "你与“极光能源”的高层进行秘密接触，以不公开证据为条件，换取该公司承诺加大对可再生能源的投资，并逐步退出化石燃料领域。他们答应了你的要求，你避免了一场两败俱伤的战争。",
+                    "你将“极光能源”的内部机密文件提交给联合国、国际能源署等相关国际组织，并呼吁这些组织启动调查程序，对该公司进行制裁。"
+                ]
+            },
+            endings: {
+                "2,0,1": "Bad Ending (BE)：冰晶核的狂欢\n冰晶之塔源源不断地产生着冰晶核，果然不存在如此强悍的能源，“冰晶核”带来了一场“白色瘟疫”：全球气候危机将进一步加剧，极端天气事件频发，海平面大幅上升，大量沿海城市和岛屿国家被淹没。全球生态系统崩溃，粮食危机和社会动荡席卷全球，人类文明面临崩溃。最终，地球成为了一个巨大的冰晶之塔，冰晶核成为了地球的主人。",
+                "2,0,2": "Bad Ending (BE)：冰晶核的狂欢\n(结局文本同上...)",
+                "0,0,1": "Bad Ending (BE)：冰晶核的狂欢\n(结局文本同上...)",
+                "2,2,2": "Normal Ending (NE)：蛰伏的白色猛兽\n全球气候危机得到了一定程度的缓解，但并未得到根本性的解决。各国在减排问题上相互推诿，全球治理体系依然存在着诸多问题。人类社会虽然暂时避免了最坏的情况，但气候危机的阴影依然笼罩着未来。这座冰晶之塔的獠牙，已经渐渐显露……",
+                "0,2,2": "Normal Ending (NE)：蛰伏的白色猛兽\n(结局文本同上...)",
+                "2,1,2": "Normal Ending (NE)：蛰伏的白色猛兽\n(结局文本同上...)",
+                "1,1,0": "True Ending (TE)：永远沉睡的冰晶之塔\n全球各国在巨大的舆论压力下，终于达成共识，共同致力于应对气候危机。冰晶核被处理，冰晶之塔被永远埋入了地底。在你那不争气的子孙贪婪之前，地球都是安全的。一个以“人与自然和谐共生”为核心的新文明形态开始萌芽，人类社会走上了一可持续发展的道路。",
+                "1,1,2": "True Ending (TE)：永远沉睡的冰晶之塔\n(结局文本同上...)",
+                "1,2,0": "True Ending (TE)：永远沉睡的冰晶之塔\n(结局文本同上...)",
+                "default": "Normal Ending (NE)：蛰伏的白色猛兽\n全球气候危机得到了一定程度的缓解，但并未得到根本性的解决。各国在减排问题上相互推诿，全球治理体系依然存在着诸多问题。人类社会虽然暂时避免了最坏的情况，但气候危机的阴影依然笼罩着未来。这座冰晶之塔的獠牙，已经渐渐显露……"
+            }
+        };
+
+        // --- 游戏变量 ---
+        let currentGameState = STATE.MENU;
+        let choices = [];
+        let currentIntroLine = 0;
+        let currentBgIndex = 0;
+        let nextStateOnClick = null; // 用于处理点击继续
+
+        // --- 辅助函数 ---
+
+        /** 清理屏幕 */
+        function clearScreen() {
+            elements.title.textContent = '';
+            elements.story.innerHTML = '';
+            elements.options.innerHTML = '';
+            elements.prompt.classList.add('hidden');
+            elements.endingTitle.classList.add('hidden');
+            elements.container.onclick = null; // 移除点击事件
+            nextStateOnClick = null;
+        }
+
+        /** 创建按钮 */
+        function createButton(text, onClick) {
+            const button = document.createElement('button');
+            button.className = "option-button w-full bg-blue-700 hover:bg-blue-600 text-white font-medium py-3 px-5 rounded-lg shadow-md text-left text-sm md:text-base";
+            button.textContent = text;
+            button.onclick = onClick;
+            elements.options.appendChild(button);
+        }
+
+        /** 逐行显示文本 */
+        function showStoryText(lines) {
+            elements.story.innerHTML = '';
+            lines.forEach(line => {
+                const p = document.createElement('p');
+                p.textContent = line || ' '; // 处理空行
+                elements.story.appendChild(p);
+            });
+            // 滚动到顶部
+            elements.story.scrollTop = 0;
+        }
+
+        /** 显示结果或标题 */
+        function showTitleAndPrompt(title, prompt, nextState) {
+            elements.title.textContent = title;
+            elements.prompt.textContent = prompt;
+            elements.prompt.classList.remove('hidden');
+            nextStateOnClick = nextState;
+        }
+
+        /** 设置背景 */
+        function setBackground(index) {
+            elements.bgLayers.forEach((layer, i) => {
+                if (i === index) {
+                    layer.classList.add('active');
+                } else {
+                    layer.classList.remove('active');
+                }
+            });
+        }
+
+        // --- 游戏状态机 (主更新函数) ---
+        function updateGame(newState) {
+            currentGameState = newState;
+            clearScreen();
+            
+            console.log("Entering state:", newState);
+
+            switch (currentGameState) {
+                case STATE.MENU:
+                    elements.title.textContent = "冰晶之塔";
+                    createButton("开始游戏", () => updateGame(STATE.CHOOSE_BG));
+                    break;
+                
+                case STATE.CHOOSE_BG:
+                    elements.title.textContent = "请选择背景";
+                    createButton("背景 1 (深蓝)", () => { currentBgIndex = 0; setBackground(0); updateGame(STATE.INTRO); });
+                    createButton("背景 2 (深紫)", () => { currentBgIndex = 1; setBackground(1); updateGame(STATE.INTRO); });
+                    createButton("背景 3 (深青)", () => { currentBgIndex = 2; setBackground(2); updateGame(STATE.INTRO); });
+                    break;
+                
+                case STATE.INTRO:
+                    elements.title.textContent = "游戏介绍";
+                    currentIntroLine = 0;
+                    showStoryText([gameData.introText[0]]);
+                    
+                    nextStateOnClick = () => {
+                        currentIntroLine++;
+                        if (currentIntroLine < gameData.introText.length) {
+                            showStoryText(gameData.introText.slice(0, currentIntroLine + 1));
+                            // 如果是最后一行，显示提示
+                            if (currentIntroLine === gameData.introText.length - 1) {
+                                elements.prompt.textContent = "点击任意处继续...";
+                                elements.prompt.classList.remove('hidden');
+                            }
+                        } else {
+                            updateGame(STATE.ACT1_TITLE);
+                        }
+                    };
+                    // 初始点击继续
+                    elements.container.onclick = () => nextStateOnClick && nextStateOnClick();
+                    break;
+                
+                case STATE.ACT1_TITLE:
+                    showTitleAndPrompt(gameData.act1.title, "点击任意处查看选项...", STATE.ACT1_OPTIONS);
+                    break;
+
+                case STATE.ACT1_OPTIONS:
+                    elements.title.textContent = gameData.act1.title;
+                    gameData.act1.options.forEach((text, index) => {
+                        createButton(`[${['A', 'B', 'C'][index]}] ${text}`, () => {
+                            choices.push(index);
+                            updateGame(STATE.ACT1_RESULT);
+                        });
+                    });
+                    break;
+                
+                case STATE.ACT1_RESULT:
+                    elements.title.textContent = "第一幕 - 结果";
+                    showStoryText(gameData.act1.results[choices[0]].split('\n'));
+                    elements.prompt.textContent = "点击任意处继续...";
+                    elements.prompt.classList.remove('hidden');
+                    nextStateOnClick = STATE.ACT2_TITLE;
+                    break;
+
+                case STATE.ACT2_TITLE:
+                    showTitleAndPrompt(gameData.act2.title, "点击任意处查看选项...", STATE.ACT2_OPTIONS);
+                    break;
+                
+                case STATE.ACT2_OPTIONS:
+                    elements.title.textContent = gameData.act2.title;
+                    gameData.act2.options.forEach((text, index) => {
+                        createButton(`[${['A', 'B', 'C'][index]}] ${text}`, () => {
+                            choices.push(index);
+                            updateGame(STATE.ACT2_RESULT);
+                        });
+                    });
+                    break;
+
+                case STATE.ACT2_RESULT:
+                    elements.title.textContent = "第二幕 - 结果";
+                    showStoryText(gameData.act2.results[choices[1]].split('\n'));
+                    elements.prompt.textContent = "点击任意处继续...";
+                    elements.prompt.classList.remove('hidden');
+                    nextStateOnClick = STATE.ACT3_TITLE;
+                    break;
+
+                case STATE.ACT3_TITLE:
+                    showTitleAndPrompt(gameData.act3.title, "点击任意处查看选项...", STATE.ACT3_OPTIONS);
+                    break;
+
+                case STATE.ACT3_OPTIONS:
+                    elements.title.textContent = gameData.act3.title;
+                    gameData.act3.options.forEach((text, index) => {
+                        createButton(`[${['A', 'B', 'C'][index]}] ${text}`, () => {
+                            choices.push(index);
+                            updateGame(STATE.ACT3_RESULT);
+                        });
+                    });
+                    break;
+                
+                case STATE.ACT3_RESULT:
+                    elements.title.textContent = "第三幕 - 结果";
+                    showStoryText(gameData.act3.results[choices[2]].split('\n'));
+                    elements.prompt.textContent = "点击任意处查看结局...";
+                    elements.prompt.classList.remove('hidden');
+                    nextStateOnClick = STATE.SHOW_ENDING;
+                    break;
+
+                case STATE.SHOW_ENDING:
+                    const key = choices.join(',');
+                    const ending = gameData.endings[key] || gameData.endings['default'];
+                    const [endingType, ...endingText] = ending.split('\n');
+
+                    elements.title.textContent = "最终大结局";
+                    elements.endingTitle.textContent = endingType;
+                    elements.endingTitle.classList.remove('hidden');
+                    
+                    showStoryText(endingText);
+                    
+                    elements.prompt.textContent = "点击任意处返回主菜单...";
+                    elements.prompt.classList.remove('hidden');
+                    
+                    choices = []; // 重置选择
+                    nextStateOnClick = STATE.MENU;
+                    break;
+            }
+        }
+
+        // --- 处理点击继续 ---
+        elements.container.addEventListener('click', (e) => {
+            // 确保点击的是容器本身，而不是按钮
+            if (e.target === elements.container || e.target === elements.story || e.target === elements.title) {
+                if (nextStateOnClick !== null && currentGameState !== STATE.INTRO) {
+                    updateGame(nextStateOnClick);
+                }
+            }
+        });
+
+        // --- 启动游戏 ---
+        setBackground(currentBgIndex); // 设置默认背景
+        updateGame(STATE.MENU);
+
+    </script>
+</body>
+</html>
+
+
