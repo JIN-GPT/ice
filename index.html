@@ -143,9 +143,9 @@
             act1: {
                 title: "第一幕：冰晶核的发现",
                 options: [
-                    "先进行开采让社会飞速发展，在获得能源支持后，寻求能够解决负面影响的技术。（坏）",
-                    "反对开采，组织抗议活动，呼吁保护冰川。（好）",
-                    "寻求替代方案，如：与集团进行谈判，要求其采用更环保的开采技术，将部分利润用于生态修复，且积极寻找“冰晶核”的替代能源。（中）"
+                    "先进行开采让社会飞速发展，在获得能源支持后，寻求能够解决负面影响的技术。", // 0: 坏
+                    "反对开采，组织抗议活动，呼吁保护冰川。", // 1: 好
+                    "寻求替代方案，如：与集团进行谈判，要求其采用更环保的开采技术，将部分利润用于生态修复，且积极寻找“冰晶核”的替代能源。" // 2: 中
                 ],
                 results: [
                     "这确实是一笔划算的投资，“冰晶核”确实是超出人类认知存在的强大能源，它带来巨大的经济效益，改善了人们的生活水平，社会飞速发展中……",
@@ -156,47 +156,42 @@
             act2: {
                 title: "第二幕：碳关税的博弈",
                 options: [
-                    "支持“碳关税”，认为其能促进全球减排。（坏）",
-                    "支持“共同但有区别的R任”，强调历史差异选项。（好）",
-                    "提出建立全球碳排放交易新机制，寻求折中方案。（中）"
+                    "支持“碳关税”，认为其能促进全球减排。", // 0: 坏
+                    "支持“共同但有区别”的责任，支持历史差异选择。", // 1: 好
+                    "提出建立全球碳排放交易新机制，寻求折中方案。" // 2: 中
                 ],
                 results: [
-                    "你毫不犹豫地将“极光能源”的内部机密文件公之于众，引发了全球范围内的舆论风暴，但同时你面临来自“极光能源”的法律诉讼和人身威胁，许多有共同利益牵扯的集团都对你进行了围攻，你看着自己的财富，从未觉得它们如此岌岌可危。",
-                    "你与“极光能源”的高层进行秘密接触，以不公开证据为条件，换取该公司承诺加大对可再生能源的投资，并逐步退出化石燃料领域。他们答应了你的要求，你避免了一场两败俱伤的战争。",
-                    "你将“极光能源”的内部机密文件提交给联合国、国际能源署等相关国际组织，并呼吁这些组织启动调查程序，对该公司进行制裁。"
+                    "你选择了A方，心里祈祷这是一个正确的选择…", // A
+                    "你选择了B方，心里祈D<祈祷这是一个正确的选择…", // B
+                    "你努力在洪流中开辟自己的一条道路，引来部分代表的关注…" // C
                 ]
             },
             act3: {
                 title: "第三幕：最后的证据",
                 options: [
-                    "立即公开所有证据。（好）",
-                    "用文件威胁能源集团，要求他们进行对绿色资源的研究。（坏）",
-                    "将证据提交给国际组织，寻求法律途径解决。（中）"
+                    "立即公开所有证据。", // 0: 好
+                    "用文件威胁能源集团，要求他们进行对绿色资源的研究。", // 1: 坏
+                    "将证据提交给国际组织，寻求法律途径解决。" // 2: 中
                 ],
                 results: [
                     "你毫不犹豫地将“极光能源”的内部机密文件公之于众，引发了全球范围内的舆论风暴，但同时你面临来自“极光能源”的法律诉讼和人身威胁，许多有共同利益牵扯的集团都对你进行了围攻，你看着自己的财富，从未觉得它们如此岌岌可危。",
                     "你与“极光能源”的高层进行秘密接触，以不公开证据为条件，换取该公司承诺加大对可再生能源的投资，并逐步退出化石燃料领域。他们答应了你的要求，你避免了一场两败俱伤的战争。",
-                    "你将“极光能源”的内部机密文件提交给联合国、国际能源署等相关国际组织，并呼吁这些组织启动调查程序，对该公司进行制裁。"
+                    "你将“极光能源”的内部机M<机密文件提交给联合国、国际能源署等相关国际组织，并呼吁这些组织启动调查程序，对该公司进行制裁。"
                 ]
             },
-            endings: {
-                "2,0,1": "Bad Ending (BE)：冰晶核的狂欢\n冰晶之塔源源不断地产生着冰晶核，果然不存在如此强悍的能源，“冰晶核”带来了一场“白色瘟疫”：全球气候危机将进一步加剧，极端天气事件频发，海平面大幅上升，大量沿海城市和岛屿国家被淹没。全球生态系统崩溃，粮食危机和社会动荡席卷全球，人类文明面临崩溃。最终，地球成为了一个巨大的冰晶之塔，冰晶核成为了地球的主人。",
-                "2,0,2": "Bad Ending (BE)：冰晶核的狂欢\n(结局文本同上...)",
-                "0,0,1": "Bad Ending (BE)：冰晶核的狂欢\n(结局文本同上...)",
-                "2,2,2": "Normal Ending (NE)：蛰伏的白色猛兽\n全球气候危机得到了一定程度的缓解，但并未得到根本性的解决。各国在减排问题上相互推诿，全球治理体系依然存在着诸多问题。人类社会虽然暂时避免了最坏的情况，但气候危机的阴影依然笼罩着未来。这座冰晶之塔的獠牙，已经渐渐显露……",
-                "0,2,2": "Normal Ending (NE)：蛰伏的白色猛兽\n(结局文本同上...)",
-                "2,1,2": "Normal Ending (NE)：蛰伏的白色猛兽\n(结局文本同上...)",
-                "1,1,0": "True Ending (TE)：永远沉睡的冰晶之塔\n全球各国在巨大的舆论压力下，终于达成共识，共同致力于应对气候危机。冰晶核被处理，冰晶之塔被永远埋入了地底。在你那不争气的子孙贪婪之前，地球都是安全的。一个以“人与自然和谐共生”为核心的新文明形态开始萌芽，人类社会走上了一可持续发展的道路。",
-                "1,1,2": "True Ending (TE)：永远沉睡的冰晶之塔\n(结局文本同上...)",
-                "1,2,0": "True Ending (TE)：永远沉睡的冰晶之塔\n(结局文本同上...)",
-                "default": "Normal Ending (NE)：蛰伏的白色猛兽\n全球气候危机得到了一定程度的缓解，但并未得到根本性的解决。各国在减排问题上相互推诿，全球治理体系依然存在着诸多问题。人类社会虽然暂时避免了最坏的情况，但气候危机的阴影依然笼罩着未来。这座冰晶之塔的獠牙，已经渐渐显露……"
+            endingTexts: {
+                // BE (Bad Ending) = 对应用户规则中的“好”结局 (num_good >= 2)
+                BE: "Bad Ending (BE)：冰晶核的狂欢\n冰晶之塔源源不断地产生着冰晶核，果然不存在如此强悍的能源，“冰晶核”带来了一场“白色瘟疫”：全球气候危机将进一步加剧，极端天气事件频发，海平面大幅上升，大量沿海城市和岛屿国家被淹没。全球生态系统崩溃，粮食危机和社会动荡席卷全球，人类文明面临崩溃。最终，地球成为了一个巨大的冰晶之塔，冰晶核成为了地球的主人。",
+                // NE (Normal Ending) = 对应用户规则中的“其他”
+                NE: "Normal Ending (NE)：蛰伏的白色猛兽\n全球气候危机得到了一定程度的缓解，但并未得到根本性的解决。各国在减排问题上相互推诿，全球治理体系依然存在着诸多问题。人类社会虽然暂时避免了最坏的情况，但气候危机的阴影依然笼罩着未来。这座冰晶之塔的獠牙，已经渐渐显露……",
+                // TE (True Ending) = 对应用户规则中的“坏”结局 (num_bad >= 2)
+                TE: "True Ending (TE)：永远沉睡的冰晶之塔\n全球各国在巨大的舆论压力下，终于达成共识，共同致力于应对气候危机。冰晶核被处理，冰晶之塔被永远埋入了地底。在你那不争气的子孙贪婪之前，地球都是安全的。一个以“人与自然和谐共生”为核心的新文明形态开始萌芽，人类社会走上了一可持续发展的道路。"
             }
         };
 
         // --- 游戏变量 ---
         let currentGameState = STATE.MENU;
         let choices = [];
-        let currentIntroLine = 0;
         let currentBgIndex = 0;
         let nextStateOnClick = null; // 用于处理点击继续
 
@@ -208,6 +203,8 @@
             elements.story.innerHTML = '';
             elements.options.innerHTML = '';
             elements.prompt.classList.add('hidden');
+            // 确保
+            elements.prompt.classList.add('animate-pulse'); // 默认加上动画
             elements.endingTitle.classList.add('hidden');
             elements.container.onclick = null; // 移除点击事件
             nextStateOnClick = null;
@@ -258,7 +255,7 @@
             currentGameState = newState;
             clearScreen();
             
-            console.log("Entering state:", newState);
+            // console.log("Entering state:", newState);
 
             switch (currentGameState) {
                 case STATE.MENU:
@@ -275,24 +272,15 @@
                 
                 case STATE.INTRO:
                     elements.title.textContent = "游戏介绍";
-                    currentIntroLine = 0;
-                    showStoryText([gameData.introText[0]]);
+                    // 一次性显示所有开场白
+                    showStoryText(gameData.introText);
                     
-                    nextStateOnClick = () => {
-                        currentIntroLine++;
-                        if (currentIntroLine < gameData.introText.length) {
-                            showStoryText(gameData.introText.slice(0, currentIntroLine + 1));
-                            // 如果是最后一行，显示提示
-                            if (currentIntroLine === gameData.introText.length - 1) {
-                                elements.prompt.textContent = "点击任意处继续...";
-                                elements.prompt.classList.remove('hidden');
-                            }
-                        } else {
-                            updateGame(STATE.ACT1_TITLE);
-                        }
-                    };
-                    // 初始点击继续
-                    elements.container.onclick = () => nextStateOnClick && nextStateOnClick();
+                    // 立即显示“点击继续”
+                    elements.prompt.textContent = "点击任意处继续...";
+                    elements.prompt.classList.remove('hidden');
+                    
+                    // 设置下一次点击跳转的状态
+                    nextStateOnClick = STATE.ACT1_TITLE;
                     break;
                 
                 case STATE.ACT1_TITLE:
@@ -303,7 +291,7 @@
                     elements.title.textContent = gameData.act1.title;
                     gameData.act1.options.forEach((text, index) => {
                         createButton(`[${['A', 'B', 'C'][index]}] ${text}`, () => {
-                            choices.push(index);
+                            choices.push(index); // 0, 1, or 2
                             updateGame(STATE.ACT1_RESULT);
                         });
                     });
@@ -325,7 +313,7 @@
                     elements.title.textContent = gameData.act2.title;
                     gameData.act2.options.forEach((text, index) => {
                         createButton(`[${['A', 'B', 'C'][index]}] ${text}`, () => {
-                            choices.push(index);
+                            choices.push(index); // 0, 1, or 2
                             updateGame(STATE.ACT2_RESULT);
                         });
                     });
@@ -347,7 +335,7 @@
                     elements.title.textContent = gameData.act3.title;
                     gameData.act3.options.forEach((text, index) => {
                         createButton(`[${['A', 'B', 'C'][index]}] ${text}`, () => {
-                            choices.push(index);
+                            choices.push(index); // 0, 1, or 2
                             updateGame(STATE.ACT3_RESULT);
                         });
                     });
@@ -362,9 +350,37 @@
                     break;
 
                 case STATE.SHOW_ENDING:
-                    const key = choices.join(',');
-                    const ending = gameData.endings[key] || gameData.endings['default'];
+                    // --- 结局判定逻辑 ---
+                    
+                    // 1. 映射选项索引 (0,1,2) 到类型 (0=坏, 1=好, 2=中)
+                    // Act 1: [0]=坏, [1]=好, [2]=中
+                    const type1 = choices[0]; 
+                    // Act 2: [0]=坏, [1]=好, [2]=中
+                    const type2 = choices[1];
+                    // Act 3: [0]=好, [1]=坏, [2]=中
+                    const type3_map = { 0: 1, 1: 0, 2: 2 };
+                    const type3 = type3_map[choices[2]];
+
+                    const final_types = [type1, type2, type3];
+
+                    // 2. 统计每种类型的数量
+                    const num_bad = final_types.filter(t => t === 0).length; // 坏
+                    const num_good = final_types.filter(t => t === 1).length; // 好
+                    // const num_neutral = final_types.filter(t => t === 2).length; // 中
+
+                    // 3. 根据用户的新规则决定结局
+                    let endingKey;
+                    if (num_bad >= 2) {
+                        endingKey = 'TE'; // 触发 TE (用户定义的“坏”结局)
+                    } else if (num_good >= 2) {
+                        endingKey = 'BE'; // 触发 BE (用户定义的“好”结局)
+                    } else {
+                        endingKey = 'NE'; // 其他 (13 种组合)
+                    }
+
+                    const ending = gameData.endingTexts[endingKey];
                     const [endingType, ...endingText] = ending.split('\n');
+                    // --- 判定逻辑结束 ---
 
                     elements.title.textContent = "最终大结局";
                     elements.endingTitle.textContent = endingType;
@@ -372,11 +388,18 @@
                     
                     showStoryText(endingText);
                     
-                    elements.prompt.textContent = "点击任意处返回主菜单...";
+                    // --- [修改点] ---
+                    // 1. 更改提示文本
+                    elements.prompt.textContent = "游戏结束。感谢您的游玩！";
                     elements.prompt.classList.remove('hidden');
+                    // 2. 移除跳动动画
+                    elements.prompt.classList.remove('animate-pulse');
                     
                     choices = []; // 重置选择
-                    nextStateOnClick = STATE.MENU;
+                    
+                    // 3. 阻止点击跳转
+                    nextStateOnClick = null;
+                    // --- 修改结束 ---
                     break;
             }
         }
@@ -385,7 +408,7 @@
         elements.container.addEventListener('click', (e) => {
             // 确保点击的是容器本身，而不是按钮
             if (e.target === elements.container || e.target === elements.story || e.target === elements.title) {
-                if (nextStateOnClick !== null && currentGameState !== STATE.INTRO) {
+                if (nextStateOnClick !== null) { 
                     updateGame(nextStateOnClick);
                 }
             }
